@@ -1,20 +1,25 @@
-{
-  secrets,
-  sops-nix,
-  ...
-}: {
+{sops-nix, ...}: {
   flake.modules.nixos.default =
-    # sops-nix, decrypting the private .secrets repo's secrets.yaml with the
-    # host's age key at activation. Hosts declare the `sops.secrets` their
-    # services use.
-    {lib, ...}: {
+    # sops-nix, decrypting the caller's sops file with the host's age key at
+    # activation. Hosts set `zoldt.secrets.sopsFile` and declare the
+    # `sops.secrets` their services use.
+    {
+      config,
+      lib,
+      ...
+    }: {
       imports = [sops-nix.nixosModules.sops];
 
-      sops = {
-        # Named like a local file so the store path doesn't depend on the input's.
+      options.zoldt.secrets.sopsFile = lib.mkOption {
+        type = lib.types.path;
+        description = "The sops-encrypted file to decrypt, such as a private repo's secrets.yaml.";
+      };
+
+      config.sops = {
+        # Stored under its own name, so the store path depends only on the file.
         defaultSopsFile = builtins.path {
-          path = "${secrets}/secrets.yaml";
-          name = "secrets.yaml";
+          path = config.zoldt.secrets.sopsFile;
+          name = baseNameOf config.zoldt.secrets.sopsFile;
         };
         age = {
           keyFile = lib.mkDefault "/var/lib/age/key.txt";
