@@ -12,5 +12,11 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Private: the encrypted secrets. `exportIgnore` keeps paths that its
+    # .gitattributes marks export-ignore (Magpie's state) out of the store.
+    secrets = {
+      url = "git+ssh://git@github.com/zoldt/.secrets.git?exportIgnore=1";
+      flake = false;
+    };
   };
 }

@@ -66,7 +66,26 @@
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs",
+        "secrets": "secrets",
         "sops-nix": "sops-nix"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "exportIgnore": true,
+        "lastModified": 1795897461,
+        "narHash": "sha256-mU5cIPYlAS+vN8lSSnUCA7XjX3fOGwdMOsZK2tk1bHQ=",
+        "ref": "refs/heads/main",
+        "rev": "ccf4c4460c0c0e717f66f33364c726949d8c2eed",
+        "revCount": 804,
+        "type": "git",
+        "url": "ssh://git@github.com/zoldt/.secrets.git"
+      },
+      "original": {
+        "exportIgnore": true,
+        "type": "git",
+        "url": "ssh://git@github.com/zoldt/.secrets.git"
       }
     },
     "sops-nix": {
