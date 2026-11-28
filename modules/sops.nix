@@ -16,10 +16,11 @@
       };
 
       config.sops = {
-        # Stored under its own name, so the store path depends only on the file.
+        # Stored on its own under its file name, so the store path depends only on
+        # the file. A name can't refer to a store path, hence dropping the context.
         defaultSopsFile = builtins.path {
           path = config.zoldt.secrets.sopsFile;
-          name = baseNameOf config.zoldt.secrets.sopsFile;
+          name = builtins.unsafeDiscardStringContext (baseNameOf config.zoldt.secrets.sopsFile);
         };
         age = {
           keyFile = lib.mkDefault "/var/lib/age/key.txt";
