@@ -11,3 +11,7 @@ zoldt.secrets.sopsFile = "${secrets}/secrets.yaml";
 ```
 
 Then declare `sops.secrets` in the modules that use them.
+
+Import `modules.homeManager.default` for the `sops` CLI. To have it fetch its age
+key from a password manager instead of a key file, set
+`zoldt.secrets.ageKeyCommand`, e.g. `"rbw get age-master"`.

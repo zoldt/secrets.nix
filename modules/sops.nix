@@ -29,4 +29,29 @@
         gnupg.sshKeyPaths = lib.mkDefault [];
       };
     };
+
+  flake.modules.homeManager.default =
+    # The sops CLI, for editing encrypted files. Set `zoldt.secrets.ageKeyCommand`
+    # and sops gets its age key from that command (SOPS_AGE_KEY_CMD), so no key
+    # file sits on disk.
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }: {
+      options.zoldt.secrets.ageKeyCommand = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "rbw get age-master";
+        description = "Command that prints an age secret key for sops to use.";
+      };
+
+      config = {
+        home.packages = [pkgs.sops];
+        home.sessionVariables = lib.mkIf (config.zoldt.secrets.ageKeyCommand != null) {
+          SOPS_AGE_KEY_CMD = config.zoldt.secrets.ageKeyCommand;
+        };
+      };
+    };
 }
